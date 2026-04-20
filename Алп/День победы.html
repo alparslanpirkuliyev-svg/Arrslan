@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>День победы</title>
+
+<style>
+
+/* ФОН */
+body {
+  background: linear-gradient(to right, #ff6b6b, #feca57, #48dbfb, #0abde3);
+  font-family: Arial;
+}
+
+/* КАРТОЧКА */
+.container {
+  width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* 🎯 СЕТКА ДЛЯ КАРТИНОК - НОВОЕ */
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 колонки */
+  gap: 15px; /* расстояние между картинками */
+  margin-top: 15px;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 500px) {
+  .image-grid {
+    grid-template-columns: 1fr; /* 1 колонка на телефонах */
+  }
+}
+
+/* КАРТИНКА */
+.pet-img {
+  width: 100%;
+  height: 200px; /* фиксированная высота для красоты */
+  object-fit: cover; /* чтобы картинки не растягивались */
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.pet-img:hover {
+  transform: scale(1.05);
+}
+
+/* Остальные стили без изменений... */
+.info p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.price {
+  color: green;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.buttons {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 5px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background: #45a049;
+}
+
+.like {
+  background: #ff4d6d;
+}
+
+.like:hover {
+  background: #e63950;
+}
+
+.back {
+  background: gray;
+}
+
+.form {
+  margin-top: 20px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.send {
+  width: 100%;
+  background: #007BFF;
+}
+
+.send:hover {
+  background: #0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+
+
+
+
+<div class="container">
+
+    <h1>День победы</h1>
+    
+    <!-- Сетка 2x2 -->
+    <div class="image-grid">
+        <img src="https://avatars.mds.yandex.net/i?id=a34f476b85219486b8f491699c64751c418a863e-10877381-images-thumbs&n=13" class="pet-img" onclick="openImage(this)">
+        <img src="https://avatars.mds.yandex.net/i?id=9d4be2b5c8a6372e62a3152e6df57304bf519d6d-9223201-images-thumbs&n=13" class="pet-img" onclick="openImage(this)">
+        <img src="https://avatars.mds.yandex.net/i?id=87c9275b8c142728a39c3a8809b1b023302d1dce-12422078-images-thumbs&n=13" class="pet-img" onclick="openImage(this)">
+        <img src="https://avatars.mds.yandex.net/i?id=f91b74f00a7452041068497c9b4e24b58600218a-4011753-images-thumbs&n=13" class="pet-img" onclick="openImage(this)">
+    </div>
+	
+	<div class="info">
+        <p><b>Описание праздника:</b>День Победы — государственный праздник в России и ряде стран бывшего СССР, который ежегодно отмечается 9 мая. Он посвящён победе Советского Союза над нацистской Германией в Великой Отечественной войне 1941–1945 годов. Этот день символизирует окончание самой разрушительной войны в истории СССР, унёсшей более 27 миллионов жизней.</p>
+        <p><b>Время празднования:</b>День Победы отмечается ежегодно 9 мая. Это один из главных государственных праздников в России и ряде стран бывшего СССР, посвящённый победе Советского Союза над нацистской Германией в Великой Отечественной войне (1941–1945 годы).</p>
+        <p><b>Длительность праздника:</b>День Победы — это ежегодный праздник, который отмечается 9 мая. Его продолжительность как события ограничена одним днём — это нерабочий праздничный день. Главное мероприятие праздника — военный парад. Традиционно он начинается 9 мая в 10:00 и длится около двух часов. В программу могут входить демонстрация военной техники, построение парадных расчётов, выступления военных и другие мероприятия.</p>
+    </div>
+	
+	<header class="bg-light border-bottom">
+        
+            <a href="file:///C:/Users/Добро%20пожаловать/Desktop/2-й%20курс%204-й%20сем/ВЕБ-технологии.%20Булаев/Лаб%20рат%202/Алп/index.html" class="btn btn-success mt-2">Главная</a>
+			
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                
+            </div>
+      
+    </header>
+
+</div>
+
+
+
+</body>
+</html>

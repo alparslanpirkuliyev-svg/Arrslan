@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Мексиканский праздник мёртвых</title>
+
+<style>
+
+/* ФОН */
+body {
+  background: linear-gradient(to right, #8e44ad, #9b59b6, #e91e63, #ff5722);
+  font-family: Arial;
+}
+
+/* КАРТОЧКА */
+.container {
+  width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* 🎯 СЕТКА ДЛЯ КАРТИНОК - НОВОЕ */
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 колонки */
+  gap: 15px; /* расстояние между картинками */
+  margin-top: 15px;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 500px) {
+  .image-grid {
+    grid-template-columns: 1fr; /* 1 колонка на телефонах */
+  }
+}
+
+/* КАРТИНКА */
+.pet-img {
+  width: 100%;
+  height: 200px; /* фиксированная высота для красоты */
+  object-fit: cover; /* чтобы картинки не растягивались */
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.pet-img:hover {
+  transform: scale(1.05);
+}
+
+/* Остальные стили без изменений... */
+.info p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.price {
+  color: green;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.buttons {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 5px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background: #45a049;
+}
+
+.like {
+  background: #ff4d6d;
+}
+
+.like:hover {
+  background: #e63950;
+}
+
+.back {
+  background: gray;
+}
+
+.form {
+  margin-top: 20px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.send {
+  width: 100%;
+  background: #007BFF;
+}
+
+.send:hover {
+  background: #0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+
+
+
+
+<div class="container">
+
+    <h1>Мексиканский праздник мёртвых</h1>
+    
+    <!-- Сетка 2x2 -->
+    <div class="image-grid">
+        <img src="https://avatars.mds.yandex.net/i?id=6f7943e4bf7658200eb5001c5261265575a0a161-3922615-images-thumbs&n=13" class="pet-img" onclick="openImage(this)">
+        <img src="https://avatars.mds.yandex.net/i?id=7d52f2750f0420ec62230cf4e70d4339e4308d1e-5277835-images-thumbs&n=13" class="pet-img" onclick="openImage(this)">
+        <img src="https://avatars.mds.yandex.net/i?id=a21c4e12a291e42a9e91639c6bc880ff5b6e94be-9860570-images-thumbs&n=13" class="pet-img" onclick="openImage(this)">
+        <img src="https://avatars.mds.yandex.net/i?id=b13cb49f2de209c2a8aebec71cd4ce1759b9fbe6-5880570-images-thumbs&n=13" class="pet-img" onclick="openImage(this)">
+    </div>
+	
+	<div class="info">
+        <p><b>Описание праздника:</b>День мёртвых — мексиканский праздник, который отмечается ежегодно 1 и 2 ноября. Он посвящён поминовению усопших — сначала детей, а затем взрослых.</p>
+        <p><b>Время празднования:</b>1 ноября — День маленьких ангелов, посвящённый почитанию усопших детей и младенцев.
+2 ноября — основной День мёртвых, когда поминают умерших взрослых родственников.
+Иногда празднование начинают 31 октября — в этот день в некоторых регионах смешиваются Хэллоуин, католический День Всех Святых и День мёртвых.</p>
+        <p><b>Длительность праздника:</b>Мексиканский праздник мёртвых традиционно длится два дня — 1 и 2 ноября. Однако в некоторых регионах празднования могут начинаться раньше (например, 31 октября) или заканчиваться позже (например, 6 ноября), в зависимости от населённого пункта.
+Праздник сочетает древние традиции коренных народов Мексики (ацтеков, майя) и католические обряды. С 2003 года он включён в список нематериального культурного наследия человечества по версии ЮНЕСКО.</p>
+    </div>
+	
+	<header class="bg-light border-bottom">
+        
+            <a href="file:///C:/Users/Добро%20пожаловать/Desktop/2-й%20курс%204-й%20сем/ВЕБ-технологии.%20Булаев/Лаб%20рат%202/Алп/index.html" class="btn btn-success mt-2">Главная</a>
+			
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                
+            </div>
+      
+    </header>
+
+</div>
+
+
+
+</body>
+</html>

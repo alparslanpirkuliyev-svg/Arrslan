@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Праздники народов мира — Главная</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fff9e6 0%, #ffecb3 100%);
+    min-height: 100vh;
+}
+
+/* МЕНЮ */
+.menu {
+    display: flex;
+    justify-content: flex-end;
+    padding: 15px 30px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.menu a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: #4CAF50;
+}
+
+.menu a.active {
+    color: #4CAF50;
+    border-bottom: 2px solid #4CAF50;
+}
+
+/* ЗАГОЛОВОК */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    margin: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.hero h1 {
+    margin: 0 0 15px 0;
+    color: #2c3e50;
+    font-size: 32px;
+}
+
+.hero p {
+    margin: 0;
+    color: #666;
+    font-size: 18px;
+}
+
+/* БЛОК ПРИЧИН */
+.why {
+    text-align: center;
+    margin: 40px 20px;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.why h2 {
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+
+.why ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.why li {
+    margin: 10px 0;
+    font-size: 18px;
+    padding: 15px 25px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    min-width: 200px;
+    transition: transform 0.3s;
+}
+
+.why li:hover {
+    transform: translateY(-3px);
+    background: #e8f5e9;
+}
+
+/* КАРТОЧКИ ПРЕВЬЮ */
+.preview {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.preview-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.preview-card:hover {
+    transform: translateY(-5px);
+}
+
+.preview-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.preview-card h4 {
+    margin: 10px 0;
+    color: #2c3e50;
+}
+
+.preview-card .country {
+    color: #4CAF50;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* КНОПКА */
+.btn-box {
+    text-align: center;
+    margin: 40px 20px;
+}
+
+.btn {
+    background: #4CAF50;
+    color: white;
+    padding: 14px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-block;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+}
+
+.btn:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+}
+
+/* ПОДВАЛ */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 14px;
+    margin-top: 40px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- ЗАГОЛОВОК -->
+<div class="hero">
+    <h1>🌍 Праздники народов мира</h1>
+    <p>Узнайте о традициях и культуре разных стран через их праздники</p>
+</div>
+
+<!-- ПОЧЕМУ МЫ -->
+<div class="why">
+    <h2>✨ Почему стоит изучить праздники мира?</h2>
+    <ul>
+        <li>🎨 <strong>Яркие традиции</strong><br>Познакомьтесь с красочными фестивалями</li>
+        <li>🌏 <strong>Культурное разнообразие</strong><br>Узнайте обычаи разных народов</li>
+        <li>📚 <strong>Образовательный контент</strong><br>Достоверная информация о праздниках</li>
+        <li>💡 <strong>Вдохновение</strong><br>Найдите идеи для своих праздников</li>
+    </ul>
+</div>
+
+<!-- ПРЕВЬЮ ПРАЗДНИКОВ -->
+<div class="preview">
+    <div class="preview-card">
+        <img src="https://avatars.mds.yandex.net/i?id=b5995be61a7629999230e433bcf97f3128c3f905-4369943-images-thumbs&n=13" alt="Холи" onerror="this.src='https://via.placeholder.com/250x150/ff6b6b/ffffff?text=Холи'">
+        <h4>Холи</h4>
+        <p class="country">IN Индия</p>
+        <p style="font-size:14px;color:#666">Праздник красок и весны</p>
+    </div>
+    
+    <div class="preview-card">
+        <img src="https://avatars.mds.yandex.net/i?id=f7471213f4f37738914fe96faf242c608f2a1121-5338379-images-thumbs&n=13" alt="День мёртвых" onerror="this.src='https://via.placeholder.com/250x150/9b59b6/ffffff?text=День+мёртвых'">
+        <h4>День мёртвых</h4>
+        <p class="country">IN Мексика</p>
+        <p style="font-size:14px;color:#666">Память об ушедших близких</p>
+    </div>
+    
+    <div class="preview-card">
+        <img src="https://avatars.mds.yandex.net/i?id=6aef49a622c94513003bc870f4baee9cab7abd87-4902992-images-thumbs&n=13" alt="Китайский Новый год" onerror="this.src='https://via.placeholder.com/250x150/e74c3c/ffffff?text=Китайский+Новый+год'">
+        <h4>Китайский Новый год</h4>
+        <p class="country">IN Китай</p>
+        <p style="font-size:14px;color:#666">Праздник весны по лунному календарю</p>
+    </div>
+	
+	<div class="preview-card">
+        <img src="https://avatars.mds.yandex.net/i?id=7e666232b5ef57cc4ecdbd92b1ee80ff1b5b9e4e-4487962-images-thumbs&n=13" alt="Бразильский карнавал" onerror="this.src='https://via.placeholder.com/250x150/e74c3c/ffffff?text=Китайский+Новый+год'">
+        <h4>Бразильский карнавал</h4>
+        <p class="country">IN Бразилия</p>
+        <p style="font-size:14px;color:#666">Бразильский карнавал</p>
+    </div>
+	
+	<div class="preview-card">
+        <img src="https://avatars.mds.yandex.net/i?id=2a0000019d96ff8e9b435efc4dbf919645cf-943825-fast-images&n=13" alt="День победы" onerror="this.src='https://via.placeholder.com/250x150/e74c3c/ffffff?text=Китайский+Новый+год'">
+        <h4>День победы</h4>
+        <p class="country">IN Россия</p>
+        <p style="font-size:14px;color:#666">День победы</p>
+    </div>
+	
+	<div class="preview-card">
+        <img src="https://avatars.mds.yandex.net/i?id=6487ee8cdd47ee666d5ef97246fa1b4dc2273e4f-5326406-images-thumbs&n=13" alt="Туркменский праздник курбан байрам" onerror="this.src='https://via.placeholder.com/250x150/e74c3c/ffffff?text=Китайский+Новый+год'">
+        <h4>Туркменский праздник курбан байрам</h4>
+        <p class="country">IN Туркменистан</p>
+        <p style="font-size:14px;color:#666">Туркменский праздник курбан байрам</p>
+    </div>
+</div>
+
+<!-- КНОПКА -->
+<div class="btn-box">
+    <a href="https://yandex.ru/search/?text=Все+праздники&lr=195&clid=2348331&win=645" class="btn">🎉 Смотреть все праздники</a>
+	<a href="file:///C:/Users/Добро%20пожаловать/Desktop/2-й%20курс%204-й%20сем/ВЕБ-технологии.%20Булаев/Лаб%20рат%202/Алп/index.html" class="btn btn-success mt-2">Назад</a>
+</div>
+
+<!-- ПОДВАЛ -->
+<div class="footer">
+    <p>&copy; 2026 Праздники народов мира. Все права защищены.</p>
+    <p style="margin:5px 0 0 0;font-size:12px">Лабораторная работа по веб-технологиям</p>
+</div>
+
+</body>
+</html>

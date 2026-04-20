@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" 
+          rel="stylesheet" 
+          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" 
+          crossorigin="anonymous">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body { background-color: #90EE90 !important; }
+        .search-container { border-bottom: 1px solid #e0e0e0; padding: 20px 0; }
+        .search-wrapper {
+            display: flex; align-items: center; max-width: 700px; margin: 0 auto;
+            background: white; border: 2px solid #333; border-radius: 50px;
+            padding: 8px 20px; transition: box-shadow 0.3s;
+        }
+        .search-wrapper:hover, .search-wrapper:focus-within { box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .search-icon, .mic-icon { color: #5f6368; cursor: pointer; padding: 5px; transition: color 0.3s; }
+        .search-icon:hover, .mic-icon:hover { color: #4285f4; }
+        .search-input { flex: 1; border: none; outline: none; padding: 8px 15px; font-size: 16px; background: transparent; }
+        .search-input::placeholder { color: #80868b; }
+        .festival-card { transition: transform 0.3s; }
+        .festival-card:hover { transform: translateY(-5px); }
+        .hero-image { max-width: 100%; height: auto; border-radius: 10px; }
+        .btn-select { background: #17a2b8; color: white; border: none; padding: 6px 12px; border-radius: 20px; font-size: 14px; cursor: pointer; margin-top: 8px; transition: 0.3s; }
+        .btn-select:hover { background: #138496; }
+        .btn-select.selected { background: #28a745; }
+        .selected-count { background: #dc3545; color: white; border-radius: 50%; padding: 2px 8px; font-size: 12px; margin-left: 5px; }
+    </style>
+    <title>Праздники народов мира</title>
+</head>
+<body>
+    
+    <header class="bg-light border-bottom">
+        <nav class="navbar navbar-expand-lg navbar-light container">
+            <a class="navbar-brand d-flex align-items-center" href="https://yandex.ru/search/?text=Праздники+мира&clid=2348331&win=645&lr=195">
+                <img src="file:///C:/Users/%D0%94%D0%BE%D0%B1%D1%80%D0%BE%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0%D1%82%D1%8C/Desktop/2-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%204-%D0%B9%20%D1%81%D0%B5%D0%BC/%D0%92%D0%95%D0%91-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8.%20%D0%91%D1%83%D0%BB%D0%B0%D0%B5%D0%B2/%D0%9B%D0%B0%D0%B1%20%D1%80%D0%B0%D1%82%202/%D0%90%D0%BB%D0%BF/%D0%B7%D0%B5%D0%BC%D0%BD%D0%BE%D0%B9%20%D1%88%D0%B0%D1%80.webp" alt="Логотип" width="40" height="40" class="me-2">
+                <span>Праздники мира</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="file:///C:/Users/Добро%20пожаловать/Desktop/2-й%20курс%204-й%20сем/ВЕБ-технологии.%20Булаев/Лаб%20рат%202/Алп/ГГГГлавная.html">Главная</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="list.html">
+                            Выбранные <span id="selectedCount" class="selected-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="search-container bg-white">
+        <div class="container">
+            <div class="search-wrapper">
+                <div class="search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                    </svg>
+                </div>
+                <input type="text" id="searchInput" class="search-input" placeholder="Найти праздник...">
+                <div class="mic-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5z"/>
+                        <path d="M10 8a2 2 0 1 1-4 0V3a2 2 0 1 1 4 0v5zM8 0a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V3a3 3 0 0 0-3-3z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container my-4">
+        <section class="hero-section text-center mb-5">
+            <h1 class="display-5 fw-bold mb-4">Праздники народов мира</h1>
+            <div class="hero-image-container rounded overflow-hidden shadow">
+                <img src="file:///C:/Users/%D0%94%D0%BE%D0%B1%D1%80%D0%BE%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0%D1%82%D1%8C/Desktop/2-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%204-%D0%B9%20%D1%81%D0%B5%D0%BC/%D0%92%D0%95%D0%91-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8.%20%D0%91%D1%83%D0%BB%D0%B0%D0%B5%D0%B2/%D0%9B%D0%B0%D0%B1%20%D1%80%D0%B0%D1%82%202/%D0%90%D0%BB%D0%BF/imglogo.png.png" alt="Праздники мира" class="hero-image"> 
+            </div>
+            <h2 class="h4 mt-4 text-muted">🌍 Праздники разных народов мира 🌏</h2>
+        </section>
+
+        <section class="row g-4 text-center mb-5" id="festivalsContainer">
+            <!-- Карточка 1 -->
+            <div class="col-md-4 festival-card" data-id="holi" data-title="индийский праздник красок холи" data-country="Индия" data-desc="Яркий фестиваль весны и красок" data-img="img/holi.jpg" data-link="holi.html">
+                <div class="card h-100 shadow-sm hover-card">
+                    <img src="file:///C:/Users/%D0%94%D0%BE%D0%B1%D1%80%D0%BE%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0%D1%82%D1%8C/Desktop/2-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%204-%D0%B9%20%D1%81%D0%B5%D0%BC/%D0%92%D0%95%D0%91-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8.%20%D0%91%D1%83%D0%BB%D0%B0%D0%B5%D0%B2/%D0%9B%D0%B0%D0%B1%20%D1%80%D0%B0%D1%82%202/%D0%90%D0%BB%D0%BF/1776177523.png" class="card-img-top" alt="Холи" onerror="this.src='https://via.placeholder.com/300x200/ff6b6b/fff?text=Холи'">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Индийский праздник красок</h5>
+                        <p class="card-text">Яркий фестиваль весны и красок</p>
+                        <a href="file:///C:/Users/Добро%20пожаловать/Desktop/2-й%20курс%204-й%20сем/ВЕБ-технологии.%20Булаев/Лаб%20рат%202/Алп/Индусский.html" class="btn btn-success mt-2">Подробнее</a>
+                        <br>
+                        <button class="btn-select" onclick="toggleSelect(this)">✨ Выбрать</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="col-md-4 festival-card" data-id="day-of-dead" data-title="мексиканский праздник мёртвых день muertos" data-country="Мексика" data-desc="День поминовения усопших" data-img="img/day-of-dead.jpg" data-link="day-of-dead.html">
+                <div class="card h-100 shadow-sm hover-card">
+                    <img src="file:///C:/Users/%D0%94%D0%BE%D0%B1%D1%80%D0%BE%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0%D1%82%D1%8C/Desktop/2-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%204-%D0%B9%20%D1%81%D0%B5%D0%BC/%D0%92%D0%95%D0%91-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8.%20%D0%91%D1%83%D0%BB%D0%B0%D0%B5%D0%B2/%D0%9B%D0%B0%D0%B1%20%D1%80%D0%B0%D1%82%202/%D0%90%D0%BB%D0%BF/1776177398.png" class="card-img-top" alt="День мёртвых" onerror="this.src='https://via.placeholder.com/300x200/9b59b6/fff?text=День+мёртвых'">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Мексиканский праздник мёртвых</h5>
+                        <p class="card-text">День поминовения усопших</p>
+                        <a href="file:///C:/Users/Добро%20пожаловать/Desktop/2-й%20курс%204-й%20сем/ВЕБ-технологии.%20Булаев/Лаб%20рат%202/Алп/Мексиканский%20праздник%20мёртвых.html" class="btn btn-success mt-2">Подробнее</a>
+                        <br>
+                        <button class="btn-select" onclick="toggleSelect(this)">✨ Выбрать</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="col-md-4 festival-card" data-id="chinese-new-year" data-title="китайский новый год год лунный праздник весны" data-country="Китай" data-desc="Праздник весны по лунному календарю" data-img="img/chinese-new-year.jpg" data-link="chinese-new-year.html">
+                <div class="card h-100 shadow-sm hover-card">
+                    <img src="file:///C:/Users/%D0%94%D0%BE%D0%B1%D1%80%D0%BE%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0%D1%82%D1%8C/Desktop/2-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%204-%D0%B9%20%D1%81%D0%B5%D0%BC/%D0%92%D0%95%D0%91-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8.%20%D0%91%D1%83%D0%BB%D0%B0%D0%B5%D0%B2/%D0%9B%D0%B0%D0%B1%20%D1%80%D0%B0%D1%82%202/%D0%90%D0%BB%D0%BF/1776177553.png" class="card-img-top" alt="Китайский Новый год" onerror="this.src='https://via.placeholder.com/300x200/e74c3c/fff?text=Китайский+Новый+год'">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Китайский новый год</h5>
+                        <p class="card-text">Праздник весны по лунному календарю</p>
+                        <a href="file:///C:/Users/Добро%20пожаловать/Desktop/2-й%20курс%204-й%20сем/ВЕБ-технологии.%20Булаев/Лаб%20рат%202/Алп/Китайский%20новый%20год.html" class="btn btn-success mt-2">Подробнее</a>
+                        <br>
+                        <button class="btn-select" onclick="toggleSelect(this)">✨ Выбрать</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 4 -->
+            <div class="col-md-4 festival-card" data-id="carnival" data-title="Бразильский карнавал" data-country="Бразилия" data-desc="Яркий карнавал с танцами и музыкой" data-img="img/carnival.jpg" data-link="carnival.html">
+                <div class="card h-100 shadow-sm hover-card">
+                    <img src="https://avatars.mds.yandex.net/i?id=15d2761ef42d37b4932709ee2f10a866eb5cbd40-4093415-images-thumbs&n=13" class="card-img-top" alt="Бразильский карнавал">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Бразильский карнавал</h5>
+                        <p class="card-text">Яркий карнавал с танцами и музыкой</p>
+                        <a href="file:///C:/Users/Добро%20пожаловать/Desktop/2-й%20курс%204-й%20сем/ВЕБ-технологии.%20Булаев/Лаб%20рат%202/Алп/Бразильский%20карнавал%20.html" class="btn btn-success mt-2">Подробнее</a>
+                        <br>
+                        <button class="btn-select" onclick="toggleSelect(this)">✨ Выбрать</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 5 -->
+            <div class="col-md-4 festival-card" data-id="victory-day" data-title="День победы" data-country="Россия" data-desc="Праздник победы в Великой Отечественной войне" data-img="img/victory.jpg" data-link="victory-day.html">
+                <div class="card h-100 shadow-sm hover-card">
+                    <img src="https://avatars.mds.yandex.net/i?id=24fb0ef05066630fa3ef9b91b305340e978b3609-9856853-images-thumbs&n=13" class="card-img-top" alt="День победы">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">День победы</h5>
+                        <p class="card-text">Праздник победы в Великой Отечественной войне</p>
+                        <a href="file:///C:/Users/Добро%20пожаловать/Desktop/2-й%20курс%204-й%20сем/ВЕБ-технологии.%20Булаев/Лаб%20рат%202/Алп/День%20победы.html" class="btn btn-success mt-2">Подробнее</a>
+                        <br>
+                        <button class="btn-select" onclick="toggleSelect(this)">✨ Выбрать</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 6 -->
+            <div class="col-md-4 festival-card" data-id="kurban-bayram" data-title="Туркменский праздник курбан байрам" data-country="Туркменистан" data-desc="Исламский праздник жертвоприношения" data-img="img/kurban.jpg" data-link="kurban-bayram.html">
+                <div class="card h-100 shadow-sm hover-card">
+                    <img src="https://avatars.mds.yandex.net/i?id=ef3712693f4fcf96b66a2abb49e87bc32e3fccda-5220447-images-thumbs&n=13" class="card-img-top" alt="Курбан-байрам">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Туркменский праздник курбан байрам</h5>
+                        <p class="card-text">Исламский праздник жертвоприношения</p>
+                        <a href="file:///C:/Users/Добро%20пожаловать/Desktop/2-й%20курс%204-й%20сем/ВЕБ-технологии.%20Булаев/Лаб%20рат%202/Алп/Туркменский%20праздник.html" class="btn btn-success mt-2">Подробнее</a>
+                        <br>
+                        <button class="btn-select" onclick="toggleSelect(this)">✨ Выбрать</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="noResults" class="alert alert-info text-center" style="display: none;">
+            Праздники не найдены 😔
+        </div>
+
+        <div class="text-center mt-4">
+            <h2 class="h4 text-muted">Этот сайт посвящен праздникам народов мира. Здесь вы можете узнать о праздниках разных стран.</h2>
+        </div>
+    </main>
+
+    <footer class="bg-footer text-white text-center py-4 mt-auto">
+        <div class="container">
+            <hr class="my-3 bg-light">
+            <p class="mb-0 small">&copy; 2026 Праздники народов мира. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    
+    <script>
+        // === Поиск ===
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.festival-card');
+            const container = document.getElementById('festivalsContainer');
+            const noResults = document.getElementById('noResults');
+            let hasResults = false;
+            
+            cards.forEach(card => {
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+                const description = card.querySelector('.card-text').textContent.toLowerCase();
+                const dataTitle = card.getAttribute('data-title') || '';
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm) || dataTitle.includes(searchTerm)) {
+                    card.style.display = '';
+                    hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (noResults) noResults.style.display = hasResults ? 'none' : 'block';
+            if (container && !hasResults && searchTerm !== '') container.style.display = 'none';
+            else if (container) container.style.display = 'flex';
+        });
+
+        // === Выбор праздников ===
+        function toggleSelect(btn) {
+            const card = btn.closest('.festival-card');
+            const festival = {
+                id: card.getAttribute('data-id'),
+                title: card.querySelector('.card-title').textContent,
+                country: card.getAttribute('data-country'),
+                desc: card.querySelector('.card-text').textContent,
+                img: card.getAttribute('data-img'),
+                link: card.getAttribute('data-link')
+            };
+            
+            let selected = JSON.parse(localStorage.getItem('selectedFestivals') || '[]');
+            const index = selected.findIndex(f => f.id === festival.id);
+            
+            if (index === -1) {
+                selected.push(festival);
+                btn.textContent = '✓ Выбрано';
+                btn.classList.add('selected');
+            } else {
+                selected.splice(index, 1);
+                btn.textContent = '✨ Выбрать';
+                btn.classList.remove('selected');
+            }
+            
+            localStorage.setItem('selectedFestivals', JSON.stringify(selected));
+            updateSelectedCount();
+        }
+
+        function updateSelectedCount() {
+            const selected = JSON.parse(localStorage.getItem('selectedFestivals') || '[]');
+            const countEl = document.getElementById('selectedCount');
+            if (countEl) {
+                countEl.textContent = selected.length;
+                countEl.style.display = selected.length > 0 ? 'inline' : 'none';
+            }
+            
+            // Обновляем состояние кнопок при загрузке
+            document.querySelectorAll('.btn-select').forEach(btn => {
+                const card = btn.closest('.festival-card');
+                const id = card.getAttribute('data-id');
+                if (selected.some(f => f.id === id)) {
+                    btn.textContent = '✓ Выбрано';
+                    btn.classList.add('selected');
+                }
+            });
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', updateSelectedCount);
+    </script>
+</body>
+</html>

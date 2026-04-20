@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" 
+          rel="stylesheet" 
+          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" 
+          crossorigin="anonymous">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body { background-color: #90EE90 !important; }
+        .selected-card { transition: transform 0.3s; }
+        .selected-card:hover { transform: translateY(-3px); }
+        .btn-remove { background: #dc3545; color: white; border: none; padding: 5px 12px; border-radius: 15px; font-size: 13px; cursor: pointer; margin-top: 8px; }
+        .btn-remove:hover { background: #c82333; }
+        .empty-state { text-align: center; padding: 60px 20px; color: #666; }
+        .empty-state h3 { margin-bottom: 15px; }
+    </style>
+    <title>Выбранные праздники</title>
+</head>
+<body>
+    
+    <header class="bg-light border-bottom">
+        <nav class="navbar navbar-expand-lg navbar-light container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="file:///C:/Users/%D0%94%D0%BE%D0%B1%D1%80%D0%BE%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0%D1%82%D1%8C/Desktop/2-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%204-%D0%B9%20%D1%81%D0%B5%D0%BC/%D0%92%D0%95%D0%91-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8.%20%D0%91%D1%83%D0%BB%D0%B0%D0%B5%D0%B2/%D0%9B%D0%B0%D0%B1%20%D1%80%D0%B0%D1%82%202/%D0%90%D0%BB%D0%BF/%D0%B7%D0%B5%D0%BC%D0%BD%D0%BE%D0%B9%20%D1%88%D0%B0%D1%80.webp" alt="Логотип" width="40" height="40" class="me-2">
+                <span>Меню</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="list.html">Выбранные <span id="selectedCount" class="badge bg-danger">0</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4">
+        <h1 class="text-center mb-4">✨ Ваши выбранные праздники</h1>
+        
+        <div id="selectedContainer" class="row g-4">
+            <!-- Сюда JavaScript добавит выбранные праздники -->
+        </div>
+        
+        <div id="emptyState" class="empty-state">
+            <h3>📭 Пока ничего не выбрано</h3>
+            <p>Перейдите на главную страницу и выберите интересные праздники</p>
+            <a href="index.html" class="btn btn-success mt-3">🏠 На главную</a>
+        </div>
+        
+        <div class="text-center mt-4" id="clearAll" style="display:none;">
+            <button class="btn btn-outline-danger" onclick="clearAll()">🗑️ Очистить всё</button>
+        </div>
+    </main>
+
+    <footer class="bg-footer text-white text-center py-4 mt-auto">
+        <div class="container">
+            <p class="mb-0 small">&copy; 2026 Праздники народов мира. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+	
+	
+    
+    <script>
+        function renderSelected() {
+            const selected = JSON.parse(localStorage.getItem('selectedFestivals') || '[]');
+            const container = document.getElementById('selectedContainer');
+            const emptyState = document.getElementById('emptyState');
+            const clearAllBtn = document.getElementById('clearAll');
+            const countEl = document.getElementById('selectedCount');
+            
+            container.innerHTML = '';
+            
+            if (selected.length === 0) {
+                emptyState.style.display = 'block';
+                clearAllBtn.style.display = 'none';
+                countEl.textContent = '0';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            clearAllBtn.style.display = 'block';
+            countEl.textContent = selected.length;
+            
+            selected.forEach((festival, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                col.innerHTML = `
+                    <div class="card h-100 shadow-sm selected-card">
+                        <img src="${festival.img}" class="card-img-top" alt="${festival.title}" onerror="this.src='https://via.placeholder.com/300x200/cccccc/333?text=${encodeURIComponent(festival.title)}'">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">${festival.title}</h5>
+                            <p class="card-text">${festival.desc}</p>
+                            <span class="badge bg-success mb-2">${festival.country}</span>
+                            <br>
+                            <a href="${festival.link}" class="btn btn-success btn-sm">Подробнее</a>
+                            <br>
+                            <button class="btn-remove" onclick="removeFromSelected('${festival.id}')">✕ Убрать</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        }
+        
+        function removeFromSelected(id) {
+            let selected = JSON.parse(localStorage.getItem('selectedFestivals') || '[]');
+            selected = selected.filter(f => f.id !== id);
+            localStorage.setItem('selectedFestivals', JSON.stringify(selected));
+            renderSelected();
+            updateMainPageCount();
+        }
+        
+        function clearAll() {
+            if (confirm('Удалить все выбранные праздники?')) {
+                localStorage.removeItem('selectedFestivals');
+                renderSelected();
+                updateMainPageCount();
+            }
+        }
+        
+        function updateMainPageCount() {
+            const selected = JSON.parse(localStorage.getItem('selectedFestivals') || '[]');
+            // Обновляем счётчик, если пользователь вернётся на главную
+        }
+        
+        document.addEventListener('DOMContentLoaded', renderSelected);
+    </script>
+</body>
+</html>
